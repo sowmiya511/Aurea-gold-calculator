@@ -1,0 +1,386 @@
+
+<div id="chatbot">
+  <button id="chat-toggle" onclick="toggleChat()" title="Chat with Aura" aria-label="Chat with Aura">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3h-2a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3h12z"/>
+      <path d="M9.5 9h.01"/>
+      <path d="M14.5 9h.01"/>
+      <path d="M9.5 13a3.5 3.5 0 0 0 5 0"/>
+    </svg>
+  </button>
+
+  <div id="chat-window" style="display:none;">
+    <div class="chat-header">
+      Aura
+      <button onclick="toggleChat()" aria-label="Close">×</button>
+    </div>
+
+    <div id="chat-messages">
+      <div class="msg bot">Hi! I'm Aura. Ask me anything about your bills, sales, customers and gold rates.</div>
+    </div>
+
+    <div class="chat-input">
+      <input id="chat-input" type="text" placeholder="Ask Aura a question..." autocomplete="off">
+
+      <!-- Voice search button -->
+      <button id="mic-button" type="button" onclick="toggleVoiceSearch()" title="Speak your question" aria-label="Voice search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+          <line x1="8" y1="22" x2="16" y2="22"/>
+        </svg>
+      </button>
+
+      <button id="send-button" onclick="sendMessage()">Send</button>
+    </div>
+
+    <div id="voice-status" aria-live="polite"></div>
+  </div>
+</div>
+
+<style>
+#chat-toggle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: #651b35;
+  color: #f0dcae;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 14px rgba(101, 27, 53, .35);
+}
+#chat-toggle:hover { background: #4a1226; }
+
+#chat-window {
+  position: fixed;
+  bottom: 95px;
+  right: 25px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  height: 450px;
+  background: #fffdf8;
+  border: 1px solid #eadfcb;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(42, 21, 32, .2);
+  z-index: 9999;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.chat-header {
+  background: #651b35;
+  color: #f0dcae;
+  padding: 14px 16px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-header button {
+  background: none;
+  border: none;
+  color: #f0dcae;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#chat-messages {
+  height: 322px;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.msg {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.msg.bot { align-self: flex-start; background: #f0dcae; color: #2a1520; }
+.msg.user { align-self: flex-end; background: #651b35; color: #fff; }
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  gap: 6px;
+  border-top: 1px solid #eadfcb;
+  align-items: center;
+}
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  padding: 8px 12px;
+  border: 1px solid #eadfcb;
+  border-radius: 999px;
+  background: #faf5ec;
+  font: 14px 'Segoe UI', sans-serif;
+}
+.chat-input input:focus { outline: 2px solid #d9a441; }
+
+.chat-input button {
+  background: #651b35;
+  color: #f0dcae;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* Microphone button */
+.chat-input #mic-button {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0dcae;
+  color: #651b35;
+  border: 1px solid #eadfcb;
+}
+
+.chat-input #mic-button:hover {
+  background: #e8d09b;
+}
+
+.chat-input #mic-button.listening {
+  background: #651b35;
+  color: #f0dcae;
+  animation: auraMicPulse 1s infinite;
+}
+
+.chat-input #mic-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#voice-status {
+  position: absolute;
+  bottom: 2px;
+  left: 14px;
+  font: 11px 'Segoe UI', sans-serif;
+  color: #651b35;
+  pointer-events: none;
+}
+
+@keyframes auraMicPulse {
+  0% { box-shadow: 0 0 0 0 rgba(101, 27, 53, .4); }
+  70% { box-shadow: 0 0 0 7px rgba(101, 27, 53, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(101, 27, 53, 0); }
+}
+</style>
+
+<script>
+const chatHistory = [];
+
+/* OPEN AND CLOSE CHAT */
+function toggleChat() {
+  const chat = document.getElementById("chat-window");
+
+  chat.style.display =
+    chat.style.display === "none" ? "block" : "none";
+
+  if (chat.style.display === "block") {
+    document.getElementById("chat-input").focus();
+  }
+
+  if (chat.style.display === "none" && isListening) {
+    recognition.stop();
+  }
+}
+
+/* ADD MESSAGE */
+function addMessage(who, text) {
+  const messages = document.getElementById("chat-messages");
+  const div = document.createElement("div");
+
+  div.className = "msg " + who;
+  div.textContent = text;
+
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+
+  return div;
+}
+
+/* SEND MESSAGE */
+async function sendMessage() {
+  const input = document.getElementById("chat-input");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  addMessage("user", question);
+  input.value = "";
+
+  const sendButton = document.getElementById("send-button");
+  sendButton.disabled = true;
+
+  const wait = addMessage("bot", "Thinking…");
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question: question,
+        history: chatHistory
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Request failed");
+    }
+
+    const answer = data.answer || "No answer received.";
+
+    wait.textContent = answer;
+
+    chatHistory.push(
+      { role: "user", content: question },
+      { role: "assistant", content: answer }
+    );
+
+  } catch (error) {
+    wait.textContent =
+      "Sorry, something went wrong: " + error.message;
+  }
+
+  sendButton.disabled = false;
+
+  const messages = document.getElementById("chat-messages");
+  messages.scrollTop = messages.scrollHeight;
+}
+
+/* ENTER KEY */
+document.getElementById("chat-input").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+/* ENGLISH VOICE SEARCH */
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+const micButton = document.getElementById("mic-button");
+const voiceStatus = document.getElementById("voice-status");
+const chatInput = document.getElementById("chat-input");
+
+let recognition = null;
+let isListening = false;
+let finalTranscript = "";
+let voiceCanSubmit = false;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = function() {
+    isListening = true;
+    finalTranscript = "";
+    voiceCanSubmit = true;
+
+    micButton.classList.add("listening");
+    voiceStatus.textContent = "Listening...";
+  };
+
+  recognition.onresult = function(event) {
+    let interimTranscript = "";
+
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const transcript = event.results[i][0].transcript;
+
+      if (event.results[i].isFinal) {
+        finalTranscript += transcript + " ";
+      } else {
+        interimTranscript += transcript;
+      }
+    }
+
+    chatInput.value = finalTranscript + interimTranscript;
+  };
+
+  recognition.onerror = function(event) {
+    console.error("Voice error:", event.error);
+
+    voiceCanSubmit = false;
+
+    if (event.error === "not-allowed") {
+      voiceStatus.textContent = "Please allow microphone access.";
+    } else if (event.error === "no-speech") {
+      voiceStatus.textContent = "No speech detected. Try again.";
+    } else {
+      voiceStatus.textContent = "Voice search failed. Please try again.";
+    }
+  };
+
+  recognition.onend = function() {
+    isListening = false;
+    micButton.classList.remove("listening");
+
+    if (voiceCanSubmit && finalTranscript.trim()) {
+      voiceStatus.textContent = "Sending your question...";
+
+      sendMessage();
+
+      setTimeout(() => {
+        voiceStatus.textContent = "";
+      }, 2500);
+    } else if (voiceCanSubmit) {
+      voiceStatus.textContent = "";
+    }
+  };
+
+} else {
+  micButton.disabled = true;
+  voiceStatus.textContent = "Voice search requires Chrome or Edge.";
+}
+
+/* START OR STOP MICROPHONE */
+function toggleVoiceSearch() {
+  if (!recognition) {
+    voiceStatus.textContent = "Voice search is not supported in this browser.";
+    return;
+  }
+
+  if (isListening) {
+    recognition.stop();
+    return;
+  }
+
+  finalTranscript = "";
+  voiceCanSubmit = true;
+
+  voiceStatus.textContent = "Starting microphone...";
+
+  try {
+    recognition.start();
+  } catch (error) {
+    console.error(error);
+    voiceStatus.textContent = "Unable to start microphone. Try again.";
+  }
+}
+</script>

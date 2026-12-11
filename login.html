@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <link rel="icon" type="image/png" href="asset/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurea| Sign in</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #efe4d0;
+    --bg-glow: #f7efe0;
+    --card: #fbf6ec;
+    --maroon: #542033;
+    --maroon-dark: #4e1220;
+    --text: #3a1a1f;
+    --muted: #8a6f68;
+    --error: #b3261e;
+    --line: #dccdb4;
+    --input-bg: #fffdf8;
+    --on-maroon: #fbf1e1;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; margin: 0; }
+  body {
+    font-family: 'Jost', system-ui, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg) 65%);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px;
+  }
+
+  /* ---------- Background: light maroon wipe ---------- */
+  .wipe {
+    position: fixed; top: 0; left: 0; height: 100%;
+    width: var(--w, 50vw);
+    pointer-events: none; z-index: 0; opacity: 0;
+    background: linear-gradient(90deg,
+      rgba(122,42,62,0) 0%,
+      rgba(122,42,62,var(--a, .18)) 50%,
+      rgba(122,42,62,0) 100%);
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+  }
+  .wipe.from-left  { animation-name: wipeLR; }
+  .wipe.from-right { animation-name: wipeRL; }
+  @keyframes wipeLR {
+    0%   { transform: translateX(-100%); opacity: 0; }
+    15%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { transform: translateX(100vw); opacity: 0; }
+  }
+  @keyframes wipeRL {
+    0%   { transform: translateX(100vw); opacity: 0; }
+    15%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { transform: translateX(-100%); opacity: 0; }
+  }
+
+  /* ---------- One horizontal rectangular card ---------- */
+  .card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 820px; min-height: 460px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 50px rgba(78,18,32,.2);
+  }
+
+  /* Image side (left) */
+  .photo {
+    position: relative; background: #2c0f18; overflow: hidden;
+  }
+  .photo img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0; transition: opacity .8s ease;
+  }
+  .photo img.active { opacity: 1; }
+
+  /* Form side (right) */
+  .panel {
+    padding: 48px 40px 36px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-top: 4px solid var(--maroon);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600; font-size: 42px; letter-spacing: 4px;
+    margin: 0; text-align: center; color: var(--maroon);
+  }
+  .sub { text-align: center; color: var(--muted); margin: 4px 0 28px; font-size: 14px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .field { margin-bottom: 18px; position: relative; }
+  input {
+    width: 100%; padding: 12px 14px; font: inherit; color: var(--text);
+    background: var(--input-bg); border: 1px solid var(--line); border-radius: 6px;
+  }
+  input:focus { outline: 2px solid var(--maroon); outline-offset: 1px; border-color: var(--maroon); }
+  #password { padding-right: 60px; }
+  .toggle {
+    position: absolute; right: 8px; top: 31px; background: none; border: 0;
+    color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; padding: 6px;
+  }
+  .toggle:hover { color: var(--maroon); }
+  button.submit {
+    width: 100%; padding: 13px; margin-top: 4px; font: inherit; font-weight: 500;
+    color: var(--on-maroon); background: var(--maroon); border: 0; border-radius: 6px; cursor: pointer;
+  }
+  button.submit:hover { background: var(--maroon-dark); }
+  button.submit:disabled { opacity: .6; cursor: wait; }
+  .error { min-height: 20px; margin: 14px 0 0; text-align: center; color: var(--error); font-size: 14px; }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  /* Mobile: image on top, form below */
+  @media (max-width: 700px) {
+    .card { grid-template-columns: 1fr; max-width: 420px; }
+    .photo { height: 220px; }
+    .panel { padding: 32px 26px 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shake { animation: none; }
+    .photo img { transition: none; }
+    .wipe { display: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="card" id="card">
+
+    <!-- Image side -->
+    <div class="photo" id="slides" aria-hidden="true"></div>
+
+    <!-- Form side -->
+    <div class="panel">
+      <h1>AUREA</h1>
+      <p class="sub">Sign in to continue</p>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="toggle" id="toggle">Show</button>
+        </div>
+        <button type="submit" class="submit" id="submitBtn">Sign in</button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+    </div>
+
+  </main>
+
+<script>
+  const HOME_PAGE = 'home.html';
+
+  /* ---------- Slideshow settings ---------- */
+  const INTERVAL_MS = 5000;         // 2 seconds
+  const images = [
+    "asset/jewellery.jpg",
+    "asset/jewellery1.jpg",
+    "asset/jewellery2.jpg",
+    "asset/jewellery3.jpg",
+    "asset/jewellery4.jpg",
+    "asset/jewellery5.jpg",
+    "asset/jewellery6.jpg",
+    "asset/jewellery7.jpg",
+    "asset/jewellery8.jpg",
+    "asset/jewellery9.jpeg",
+    "asset/jewellery10.jpeg",
+    "asset/jewellery11.jpeg",
+    "asset/jewellery12.jpeg",
+    "asset/jewellery13.jpeg",
+    "asset/jewellery14.jpeg",
+    "asset/jewellery15.jpeg",
+    "asset/jewellery16.jpeg",
+    "asset/jewellery17.jpeg",
+    "asset/jewellery18.jpeg",
+    "asset/jewellery19.jpeg",
+    "asset/jewellery20.jpeg",
+    "asset/jewellery21.jpeg",
+    "asset/jewellery22.jpeg",
+    "asset/jewellery23.jpeg"
+
+  ];
+
+  const slidesEl = document.getElementById('slides');
+  const ready = [];                 // only images that actually loaded
+
+  images.forEach((src) => {
+    const img = new Image();
+    img.alt = '';
+    img.onload = () => {
+      slidesEl.appendChild(img);
+      ready.push(img);
+      if (ready.length === 1) img.classList.add('active');
+    };
+    img.onerror = () => console.warn('Image not found:', src);
+    img.src = src;
+  });
+
+  let current = 0;
+  setInterval(() => {
+    if (ready.length < 2) return;
+    ready[current].classList.remove('active');
+    current = (current + 1) % ready.length;
+    ready[current].classList.add('active');
+  }, INTERVAL_MS);
+
+  /* ---------- Random light maroon wipes (both sides, random size, slow) ---------- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rand = (min, max) => min + Math.random() * (max - min);
+
+  function spawnWipe() {
+    const el = document.createElement('div');
+    el.className = 'wipe ' + (Math.random() < 0.5 ? 'from-left' : 'from-right');
+    el.style.setProperty('--w', rand(25, 80).toFixed(0) + 'vw');   // random width
+    el.style.setProperty('--a', rand(0.10, 0.24).toFixed(2));      // random strength
+    const seconds = rand(12, 20);                                   // slow
+    el.style.animationDuration = seconds.toFixed(1) + 's';
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+
+  if (!reduceMotion) {
+    spawnWipe();
+    (function loop() {
+      setTimeout(() => { spawnWipe(); loop(); }, rand(3000, 6500));
+    })();
+  }
+
+  /* ---------- Login (unchanged) ---------- */
+  const form = document.getElementById('loginForm');
+  const errorEl = document.getElementById('error');
+  const btn = document.getElementById('submitBtn');
+  const card = document.getElementById('card');
+  const pw = document.getElementById('password');
+
+  if (sessionStorage.getItem('aureaLoggedIn') === 'yes') location.replace(HOME_PAGE);
+
+  document.getElementById('toggle').addEventListener('click', (e) => {
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    e.target.textContent = show ? 'Hide' : 'Show';
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.textContent = '';
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: form.username.value.trim(),
+          password: pw.value
+        })
+      });
+      if (res.ok) {
+        sessionStorage.setItem('aureaLoggedIn', 'yes');
+        location.replace(HOME_PAGE);
+        return;
+      }
+      errorEl.textContent = 'Incorrect username or password. Try again.';
+    } catch (err) {
+      errorEl.textContent = 'Cannot reach the server. Check that it is running.';
+    }
+    btn.disabled = false;
+    pw.value = '';
+    pw.focus();
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  });
+</script>
+</body>
+</html>

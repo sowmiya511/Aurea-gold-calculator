@@ -1,0 +1,63 @@
+/* Aurea dashboard styles. Colours and font are in :root at the top. */
+:root{
+  --maroon:#651b35; --maroon-dark:#4a1226; --gold:#d9a441; --gold-soft:#f0dcae;
+  --font:'Segoe UI',sans-serif;
+  --cream:#faf5ec; --paper:#fffdf8; --ink:#2a1520; --muted:#7d6a70; --line:#eadfcb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:(--font);background:var(--cream);color:var(--ink);min-height:100vh}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px 48px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.back{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--maroon);
+  padding:9px 16px;border-radius:999px;font:500 14px var(--font);cursor:pointer;text-decoration:none}
+.back:hover{border-color:var(--gold)}
+h1{font-family:var(--font);font-size:40px;font-weight:700;color:var(--maroon);letter-spacing:.2px}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+
+/* The one memorable element: the gold-rate band */
+.rate-band{background:linear-gradient(120deg,var(--maroon-dark),var(--maroon));color:#fff;border-radius:18px;
+  padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px;
+  border:2px solid var(--gold)}
+.rate-band .lbl{color:var(--gold-soft);font-size:14px}
+.rate-band .val{font-family:var(--font);font-size:54px;font-weight:700;color:var(--gold);line-height:1.05}
+.rate-band .val small{font-size:20px;color:var(--gold-soft);font-weight:500;margin-left:6px}
+.rate-band .chg{font-size:15px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12)}
+.kpis{display:flex;gap:36px;flex-wrap:wrap}
+.kpi .lbl{color:var(--gold-soft);font-size:13px}
+.kpi .num{font-family:var(--font);font-size:28px;font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h2{font-family:var(--font);font-size:24px;color:var(--maroon);font-weight:700}
+.card .note{color:var(--muted);font-size:13px;margin-top:2px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}
+.chart{width:100%;height:320px}
+
+.tabs{display:inline-flex;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;padding:6px 14px;border-radius:999px;font:500 13px var(--font);color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--maroon);color:#fff}
+.total{font-family:var(--font);font-size:30px;font-weight:700;color:var(--ink)}
+
+.models{list-style:none;margin-top:8px}
+.models li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.models li:last-child{border-bottom:0}
+.models .rank{font-family:var(--font);font-size:22px;font-weight:700;color:var(--gold)}
+.models .name{font-weight:500;font-size:15px}
+.models .meta{color:var(--muted);font-size:12px}
+.models .bar{height:5px;border-radius:3px;background:var(--gold-soft);margin-top:6px;overflow:hidden}
+.models .bar i{display:block;height:100%;background:var(--maroon);border-radius:3px}
+.models .cnt{font-weight:600;color:var(--maroon)}
+
+.state{color:var(--muted);font-size:13px;margin-top:14px}
+@media (max-width:980px){
+  .span-8,.span-4,.span-6{grid-column:span 12}
+  .rate-band{flex-direction:column;align-items:flex-start}
+  .wrap{padding:20px 16px 40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.month-select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);color:var(--maroon);border-radius:999px;padding:7px 38px 7px 16px;font:500 13px var(--font);cursor:pointer;
+  background:var(--cream) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%23651b35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 16px center}
+.month-select:focus{outline:2px solid var(--gold);outline-offset:1px}

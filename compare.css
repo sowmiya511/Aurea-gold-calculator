@@ -1,0 +1,888 @@
+
+:root {
+    --wine: #641c35;
+    --wine-dark: #4d1429;
+    --wine-soft: #f2e6e9;
+    --beige: #faf5f0;
+    --cream: #fffdfb;
+    --gold: #b68a43;
+    --gold-soft: #f4ead8;
+    --rose: #c99aa8;
+    --ink: #38232b;
+    --muted: #89777d;
+    --line: #eadde0;
+    --success: #58734d;
+    --success-bg: #edf3e9;
+    --shadow: 0 14px 38px rgba(75, 26, 45, .07);
+}
+
+/* ===== GENERAL ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--beige);
+    color: var(--ink);
+    font-family: "Segoe UI", sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.page-shell {
+    width: min(1120px, calc(100% - 44px));
+    margin: 0 auto;
+    padding: 34px 0 24px;
+}
+
+/* ===== PAGE HEADING ===== */
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 28px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--wine);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 28px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.eyebrow,
+.section-kicker {
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #9b7a7f;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.eyebrow-line {
+    width: 27px;
+    height: 1px;
+    background: var(--gold);
+}
+
+h1 {
+    font-family: "Segoe UI", sans-serif;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 600;
+    letter-spacing: -.8px;
+    color: var(--wine);
+    margin: 9px 0 5px;
+}
+
+h1 em {
+    font-weight: 500;
+    color: var(--gold);
+    font-style: normal;
+}
+
+.page-subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ===== FILTER PANEL ===== */
+
+.filter-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 17px 20px;
+    margin: 0 0 30px;
+    box-shadow: var(--shadow);
+}
+
+.budget-field {
+    width: 220px;
+    flex: 0 0 220px;
+}
+
+.budget-field > span,
+.field-title {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wine);
+    margin-bottom: 8px;
+}
+
+.budget-field > span i,
+.field-title i {
+    margin-right: 5px;
+    color: var(--gold);
+}
+
+.budget-input-wrap {
+    height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 11px;
+    background: #fff;
+}
+
+.budget-input-wrap > span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wine);
+}
+
+.budget-input-wrap input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.occasion-field {
+    flex: 1;
+}
+
+.occasion-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.occasion-chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.occasion-chip:hover,
+.occasion-chip.active {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: #fff;
+}
+
+/* ===== SECTION HEADINGS ===== */
+
+.section-topline {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.section-topline h2,
+.recommendation-heading h2 {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--wine);
+    margin: 3px 0 0;
+}
+
+.selection-count {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ===== COMPARISON GRID ===== */
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 125px repeat(var(--item-count, 2), minmax(0, 1fr));
+    gap: 7px;
+    align-items: stretch;
+}
+
+.metric-label,
+.metric-value {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 9px;
+}
+
+.metric-label {
+    background: #f2e9e9;
+    color: var(--wine);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.metric-value {
+    justify-content: center;
+    text-align: center;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.metric-value.strong {
+    font-weight: 700;
+    color: var(--wine);
+}
+
+.metric-value.metric-best {
+    background: var(--success-bg);
+    border-color: #d8e5d1;
+    color: var(--success);
+    font-weight: 600;
+}
+
+.product-heading {
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+    padding: 12px 8px;
+    background: var(--wine);
+    color: #fff;
+    border-radius: 11px;
+    position: relative;
+}
+
+.product-heading .product-icon {
+    font-size: 19px;
+    color: #ead5b0;
+}
+
+.product-heading .product-name {
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 600;
+}
+
+.product-heading .product-meta {
+    font-size: 11px;
+    color: #eadde0;
+}
+
+.product-heading .product-index {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 10px;
+    color: #d9bfc7;
+}
+
+.metric-value .check {
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.comparison-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 12px 0 0;
+}
+
+.comparison-note i {
+    color: var(--gold);
+    margin-right: 4px;
+}
+
+/* ===== COST BREAKDOWN ===== */
+
+.breakdown-section {
+    margin-top: 32px;
+}
+
+.breakdown-grid {
+    display: grid;
+    grid-template-columns: 125px repeat(var(--item-count, 2), minmax(0, 1fr));
+    gap: 7px;
+}
+
+.breakdown-label,
+.breakdown-item {
+    min-height: 58px;
+    border: 1px solid var(--line);
+    background: var(--cream);
+    border-radius: 9px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.breakdown-label {
+    background: #f2e9e9;
+    color: var(--wine);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.breakdown-item {
+    justify-content: center;
+}
+
+.stacked-bar {
+    display: flex;
+    width: 100%;
+    height: 13px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #eee;
+}
+
+.stacked-bar span {
+    height: 100%;
+    min-width: 0;
+}
+
+.gold-segment {
+    background: var(--gold);
+}
+
+.making-segment {
+    background: var(--wine);
+}
+
+.wastage-segment {
+    background: var(--rose);
+}
+
+.tax-segment {
+    background: #9b9690;
+}
+
+/* ===== LEGEND ===== */
+
+.legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 11px 0 0 132px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.legend-dot.gold {
+    background: var(--gold);
+}
+
+.legend-dot.making {
+    background: var(--wine);
+}
+
+.legend-dot.wastage {
+    background: var(--rose);
+}
+
+.legend-dot.tax {
+    background: #9b9690;
+}
+
+/* ===== AI RECOMMENDATION ===== */
+
+.recommendation-card {
+    margin-top: 32px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+}
+
+.recommendation-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.ai-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--wine-soft);
+    color: var(--wine);
+    font-size: 21px;
+}
+
+.recommendation-heading h2 {
+    font-size: 23px;
+}
+
+.insight-label {
+    margin-left: auto;
+    border-radius: 30px;
+    background: var(--gold-soft);
+    color: #80602d;
+    padding: 7px 11px;
+    font-size: 11px;
+}
+
+.insight-label i {
+    margin-right: 4px;
+}
+
+.recommendation-summary {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0 0 12px;
+}
+
+.insight-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 9px;
+}
+
+.insight-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #66545a;
+}
+
+.insight-list i {
+    color: var(--gold);
+    font-size: 16px;
+    margin-top: 1px;
+}
+
+.recommendation-disclaimer {
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin: 15px 0;
+}
+
+/* ===== ACTION BUTTONS ===== */
+
+.recommendation-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.action-button {
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.action-button i {
+    font-size: 15px;
+    vertical-align: -2px;
+    margin-right: 5px;
+}
+
+.action-button.primary {
+    background: var(--wine);
+    color: #fff;
+    border: 1px solid var(--wine);
+}
+
+.action-button.primary:hover {
+    background: var(--wine-dark);
+}
+
+.action-button.secondary {
+    background: #fff;
+    color: var(--wine);
+    border: 1px solid var(--line);
+}
+
+.action-button.secondary:hover {
+    background: var(--wine-soft);
+    border-color: #d7bdc5;
+}
+
+/* ===== EMPTY AND LOADING STATES ===== */
+
+.empty-message,
+.loading-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: var(--cream);
+    border: 1px dashed #d9c6cc;
+    border-radius: 13px;
+    padding: 35px 18px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.empty-message h2 {
+    color: var(--wine);
+    font-size: 23px;
+    font-weight: 600;
+    margin: 10px 0 5px;
+}
+
+.empty-message p {
+    margin: 0 0 14px;
+}
+
+.empty-icon {
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.empty-link {
+    color: var(--wine);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.empty-link:hover {
+    text-decoration: underline;
+}
+
+.loading-state i {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+    margin-right: 7px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== FOOTER ===== */
+
+.page-footer {
+    text-align: center;
+    margin-top: 38px;
+    color: #9a858b;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+}
+
+.page-footer span {
+    color: var(--gold);
+    padding: 0 5px;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 700px) {
+
+    .page-shell {
+        width: min(100% - 24px, 600px);
+        padding-top: 20px;
+    }
+
+    .filter-panel {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .budget-field {
+        width: 100%;
+        flex: auto;
+    }
+
+    .comparison-grid,
+    .breakdown-grid {
+        grid-template-columns: 88px repeat(var(--item-count, 2), minmax(115px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .comparison-section,
+    .breakdown-section {
+        overflow: hidden;
+    }
+
+    .metric-label,
+    .metric-value {
+        font-size: 11px;
+        padding: 8px 6px;
+        min-height: 46px;
+    }
+
+    .product-heading {
+        min-height: 95px;
+    }
+
+    .product-heading .product-name {
+        font-size: 12px;
+    }
+
+    .legend {
+        margin-left: 0;
+        gap: 11px;
+    }
+
+    .recommendation-card {
+        padding: 17px;
+    }
+
+    .recommendation-heading {
+        flex-wrap: wrap;
+    }
+
+    .insight-label {
+        margin-left: 0;
+    }
+
+    .action-button {
+        flex: 1 1 100%;
+    }
+}
+
+/* ===== PRINT ===== */
+
+@media print {
+
+    body {
+        background: #fff;
+    }
+
+    .page-shell {
+        width: 100%;
+        padding: 0;
+    }
+
+    .back-link,
+    .filter-panel,
+    .recommendation-actions,
+    .page-footer {
+        display: none !important;
+    }
+
+    .recommendation-card,
+    .metric-value,
+    .product-heading,
+    .metric-label {
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .recommendation-card {
+        box-shadow: none;
+    }
+}
+
+
+/* ===== AI processing animation ===== */
+
+@property --ai-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.recommendation-card {
+    position: relative;
+}
+/* ===== AI recommendation card ===== */
+
+@property --ai-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.recommendation-card {
+    position: relative;
+}
+/* 1. register the angle so the browser can animate it (put this once, at the top level) */
+@property --ai-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+/* 2. make sure the card has these (merge with your existing .recommendation-card rule) */
+.recommendation-card {
+    position: relative;
+    /* keep your existing border-radius, background, padding etc. */
+}
+
+/* 3. rotating maroon-gold border (always running) */
+.recommendation-card::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    padding: 4px;
+    background: conic-gradient(
+        from var(--ai-angle),
+        rgba(101, 27, 53, 0.18) 0deg,
+        #651b35 50deg,
+        #d9a441 90deg,
+        rgba(101, 27, 53, 0.18) 170deg,
+        rgba(101, 27, 53, 0.18) 180deg,
+        #651b35 230deg,
+        #d9a441 270deg,
+        rgba(101, 27, 53, 0.18) 350deg,
+        rgba(101, 27, 53, 0.18) 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: ai-spin 5.2s linear infinite;
+    pointer-events: none;
+}
+
+/* 4. unchanged from your original */
+.recommendation-card.processing {
+    box-shadow: 0 0 24px rgba(101, 27, 53, 0.12);
+}
+
+@keyframes ai-spin {
+    to { --ai-angle: 360deg; }
+}
+
+/* 5. unchanged from your original (processing only) */
+.recommendation-card.processing .ai-icon i {
+    display: inline-block;
+    animation: ai-pulse 5.2s ease-in-out infinite;
+}
+@keyframes ai-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+/* "thinking" line and dots (processing only) */
+.ai-thinking {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 4px;
+    font-size: 14px;
+    color: #7d4a5c;
+}
+
+.recommendation-card.processing .ai-thinking {
+    display: flex;
+}
+
+.ai-dots span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #651b35;
+    animation: ai-bounce 1s infinite ease-in-out;
+}
+
+.ai-dots span:nth-child(2) { animation-delay: 0.15s; background: #a0522d; }
+.ai-dots span:nth-child(3) { animation-delay: 0.3s;  background: #d9a441; }
+
+@keyframes ai-bounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* shimmering placeholder lines (processing only) */
+.ai-skel {
+    display: none;
+    height: 10px;
+    border-radius: 6px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #f1e6e0 25%, #f9f1ec 50%, #f1e6e0 75%);
+    background-size: 200% 100%;
+    animation: ai-shimmer 1.4s infinite;
+}
+
+.recommendation-card.processing .ai-skel {
+    display: block;
+}
+
+@keyframes ai-shimmer {
+    to { background-position: -200% 0; }
+}
+
+/* hide the old result while processing, fade it in after */
+.recommendation-card.processing #recommendationContent,
+.recommendation-card.processing .recommendation-disclaimer,
+.recommendation-card.processing .recommendation-actions {
+    display: none;
+}
+
+.recommendation-card:not(.processing) #recommendationContent {
+    animation: ai-fadein 0.6s;
+}
+
+@keyframes ai-fadein {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recommendation-card::before,
+    .ai-icon i,
+    .ai-dots span,
+    .ai-skel {
+        animation: none !important;
+    }
+}
+

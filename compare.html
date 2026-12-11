@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="asset/logo.png">
+  <link rel="stylesheet" href="/back-button.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="stylesheet" href="compare.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css">
+</head>
+ <title>AUREA | Comparison </title>
+<body>
+ 
+  <main class="page-shell">
+    <header class="page-heading">
+     
+     
+    </header>
+
+    <section class="filter-panel" aria-label="Comparison preferences">
+      <label class="budget-field">
+        <span><i class="ti ti-wallet">
+
+        </i> Your budget</span>
+        <div class="budget-input-wrap">
+            <span>₹</span><input id="budgetInput" type="number" min="0" step="1000" placeholder="Enter budget"></div>
+      </label>
+      <div class="occasion-field">
+        <span class="field-title"><i class="ti ti-sparkles"></i> Occasion</span>
+        <div class="occasion-options" id="occasionOptions">
+          <button class="occasion-chip active" data-occasion="daily">Daily wear</button>
+          <button class="occasion-chip" data-occasion="wedding">Wedding</button>
+          <button class="occasion-chip" data-occasion="gift">Gift</button>
+          <button class="occasion-chip" data-occasion="investment">Investment</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison-section">
+      <div class="section-topline">
+        <div><span class="section-kicker">SIDE-BY-SIDE VIEW</span><h2>Your selected pieces</h2></div>
+        <span class="selection-count" id="selectionCount">0 pieces selected</span>
+      </div>
+      <div id="comparisonContainer" class="comparison-grid">
+        <div class="loading-state"><i class="ti ti-loader-2"></i> Loading your selected estimates…</div>
+      </div>
+      <p class="comparison-note"><i class="ti ti-info-circle"></i> Estimates are compared using the saved values. Final jewellery pricing may vary at the store.</p>
+    </section>
+
+    <section class="breakdown-section" id="breakdownSection" hidden>
+      <div class="section-topline">
+        <div><span class="section-kicker">PRICE TRANSPARENCY</span><h2>Where your money goes</h2></div>
+      </div>
+      <div id="breakdownContainer" class="breakdown-grid"></div>
+      <div class="legend">
+        <span><i class="legend-dot gold"></i>Gold value</span>
+        <span><i class="legend-dot making"></i>Making</span>
+        <span><i class="legend-dot wastage"></i>Wastage</span>
+        <span><i class="legend-dot tax"></i>Tax</span>
+      </div>
+    </section>
+
+        <section class="recommendation-card" id="recommendationCard" hidden>
+      <div class="recommendation-heading">
+        <div class="ai-icon"><i class="ti ti-sparkles"></i></div>
+        <div>
+          <span class="section-kicker">AUREA INSIGHT</span>
+          <h2 id="aiTitle">AI recommendation</h2>
+        </div>
+        <span class="insight-label" id="aiStatus"><i class="ti ti-wand"></i> Personalised insight</span>
+      </div>
+
+      <!-- shown only while processing -->
+      <div class="ai-thinking">
+        <span class="ai-dots"><span></span><span></span><span></span></span>
+        Comparing gold value, charges and price per gram
+      </div>
+      <div class="ai-skel" style="width: 92%;"></div>
+      <div class="ai-skel" style="width: 78%;"></div>
+      <div class="ai-skel" style="width: 85%;"></div>
+
+      <div id="recommendationContent"></div>
+      <p class="recommendation-disclaimer">This is an automated comparison insight based on the saved estimate values and your selected occasion. It is not a live market prediction or a substitute for checking the final store bill.</p>
+      <div class="recommendation-actions">
+
+        <button class="action-button secondary" id="pdfButton"><i class="ti ti-download"></i> Download / Print PDF</button>
+        <button class="action-button secondary" id="addButton"><i class="ti ti-plus"></i> Add another estimate</button>
+      </div>
+    </section>
+
+    <div class="empty-message" id="emptyMessage" hidden>
+      <div class="empty-icon"><i class="ti ti-scale"></i></div>
+      <h2>No comparison items found</h2>
+      <p>Select 2 or 3 estimates from your estimate history, then open Compare again.</p>
+      <a href="history.html" class="empty-link">Go to estimate history <i class="ti ti-arrow-right"></i></a>
+    </div>
+    
+  </main>
+  <script src="compare.js"></script>
+  <script src="/back-button.js"></script>
+</body>
+</html>

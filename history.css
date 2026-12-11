@@ -1,0 +1,502 @@
+
+/* ===== GENERAL PAGE ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 50px;
+    background-color: #faf5f0;
+    font-family: Arial, sans-serif;
+    color: #641c35;
+}
+
+/* ===== PAGE HEADING ===== */
+
+h1 {
+    color: #641c35;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+p {
+    color: #78645f;
+    font-size: 15px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* ===== SEARCH BAR ===== */
+
+#search {
+    width: 100%;
+    max-width: 450px;
+    padding: 13px 16px;
+    border: 1px solid #e5d5cc;
+    border-radius: 8px;
+    background-color: #fffdf9;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+#search:focus {
+    border-color: #641c35;
+}
+
+/* ===== TABLE CONTAINER ===== */
+
+.table-container {
+    width: 100%;
+    max-height: 65vh;
+    overflow: auto;
+    margin-top: 10px;
+    border: 1px solid #e5d5cc;
+    border-radius: 10px;
+    background-color: #fffdf9;
+}
+
+/* ===== HISTORY TABLE ===== */
+
+.table-container table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background-color: #fffdf9;
+}
+
+/* ===== TABLE HEADING ===== */
+
+.table-container thead {
+    background-color: #641c35;
+    color: white;
+}
+
+.table-container th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 16px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    background-color: #641c35;
+    color: white;
+    white-space: nowrap;
+}
+
+/* ===== TABLE DATA ===== */
+
+.table-container td {
+    padding: 15px 12px;
+    font-size: 14px;
+    color: #49383b;
+    border-bottom: 1px solid #eee3dc;
+    white-space: nowrap;
+}
+
+.table-container tbody tr:hover {
+    background-color: #f8eee8;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    padding: 9px 17px;
+    background-color: #641c35;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #842b49;
+}
+
+/* ===== SCROLLBAR ===== */
+
+.table-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background-color: #c9a9a9;
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background-color: #f5eae4;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 768px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .table-container {
+        max-height: 70vh;
+    }
+}
+
+/* =====================================
+   RECEIPT TEMPLATE
+===================================== */
+
+/* Hide receipt on normal history page */
+
+#print-estimate {
+    display: none;
+}
+
+/* ===== RECEIPT BASE ===== */
+
+#print-estimate {
+    width: 700px;
+    max-width: 700px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 25px;
+    overflow: visible;
+    background: white;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== HEADER ===== */
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.receipt-header h1 {
+    font-size: 30px;
+    color: #641c35;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.receipt-header h2 {
+    font-size: 18px;
+    color: #333;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.receipt-header p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 0;
+}
+
+/* ===== DIVIDERS ===== */
+
+#print-estimate hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 18px 0;
+}
+
+/* ===== CUSTOMER DETAILS ===== */
+
+.receipt-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.receipt-info p {
+    font-size: 13px;
+    margin: 0;
+    color: #333;
+}
+
+/* ===== SECTION HEADINGS ===== */
+
+#print-estimate h3 {
+    font-size: 15px;
+    color: #641c35;
+    margin: 18px 0 10px;
+    letter-spacing: 1px;
+}
+
+/* ===== RECEIPT TABLES ===== */
+
+#print-estimate table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 13px;
+    min-width: 0;
+    background: white;
+}
+
+#print-estimate td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    overflow-wrap: break-word;
+    white-space: normal;
+    color: #333;
+}
+
+#print-estimate td:first-child {
+    text-align: left;
+    width: 60%;
+}
+
+#print-estimate td:last-child {
+    text-align: right;
+    font-weight: 600;
+    width: 40%;
+}
+
+/* ===== TOTAL AMOUNT ===== */
+
+.print-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #641c35;
+    color: white;
+    padding: 18px;
+    margin-top: 22px;
+    border-radius: 5px;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.print-total strong:first-child {
+    text-align: left;
+    font-size: 15px;
+}
+
+.print-total strong:last-child {
+    text-align: right;
+    font-size: 21px;
+}
+
+/* ===== SIGNATURE ===== */
+
+.signature-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 75px;
+    font-size: 12px;
+}
+
+.signature-section div {
+    width: 35%;
+    border-top: 1px solid #555;
+    padding-top: 8px;
+    text-align: center;
+}
+
+/* ===== FOOTER ===== */
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.receipt-footer p {
+    color: #777;
+    font-size: 11px;
+    margin: 0 0 8px;
+}
+
+/* ===== A4 PAGE SETTINGS ===== */
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+/* =====================================
+   PDF / PRINT SETTINGS
+===================================== */
+
+@media print {
+
+    body {
+        display: block !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+    }
+
+    /* Hide history page elements */
+
+    body > h1,
+    body > p,
+    #search,
+    .table-container {
+        display: none !important;
+    }
+
+    /* Show receipt only during printing */
+
+    #print-estimate {
+        display: block !important;
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 25px;
+        background: white;
+        color: #333;
+    }
+
+    /* Keep receipt tables together */
+
+    #print-estimate table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    #print-estimate tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    #print-estimate .print-total,
+    #print-estimate .signature-section,
+    #print-estimate .receipt-footer {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Preserve maroon total box */
+
+    .print-total {
+        background: #641c35 !important;
+        color: white !important;
+
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+/* ===== CUSTOMER SECTION ===== */
+
+.customer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 20px;
+}
+
+.customer-section label {
+    font-weight: 600;
+}
+
+.customer-section input {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+/* ===== ACTION BUTTONS ===== */
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.action-buttons button {
+    width: 100%;
+}
+
+
+
+
+.history-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#compareBtn {
+    background-color: #641c35;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ===== TYPE FILTER (icon chips) ===== */
+
+.toolbar-left {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.toolbar-left #search {
+    flex: 1;
+    min-width: 220px;
+    margin-bottom: 0;
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-chips button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    background-color: #fffdf9;
+    color: #641c35;
+    border: 1px solid #e5d5cc;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.filter-chips button:hover {
+    background-color: #f8eee8;
+}
+
+.filter-chips button.active,
+.filter-chips button.active:hover {
+    background-color: #f3e3e8;
+    border-color: #641c35;
+}
+
+.result-count {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #8a6571;
+}
+

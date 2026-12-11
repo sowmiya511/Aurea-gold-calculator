@@ -1,0 +1,133 @@
+/* Customer details form + message popup (beige and maroon) */
+
+.cm-overlay[hidden] { display: none; }
+
+.cm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(60, 10, 20, 0.6);
+}
+
+.cm-box {
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    padding: 24px;
+    background: #f5ecd9;
+    border: 2px solid #800020;
+    border-top: 6px solid #800020;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.cm-box h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #800020;
+}
+
+.cm-sub {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #5a4a3a;
+}
+
+.cm-box label {
+    display: block;
+    margin: 12px 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #800020;
+}
+
+.cm-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-size: 15px;
+    color: #3b1a1a;
+    background: #fffaf0;
+    border: 1px solid #c9b48a;
+    border-radius: 8px;
+}
+
+.cm-box input:focus {
+    outline: none;
+    border-color: #800020;
+}
+
+.cm-error {
+    margin-top: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #800020;
+    background: #fbe3df;
+    border: 1px solid #b3261e;
+    border-left: 5px solid #800020;
+    border-radius: 8px;
+}
+
+.cm-error:empty { display: none; }
+
+.cm-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.cm-actions button,
+.cm-ok {
+    flex: 1;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid #800020;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cm-save,
+.cm-ok {
+    background: #800020;
+    color: #f5ecd9;
+}
+
+.cm-save:hover,
+.cm-ok:hover { background: #660019; }
+
+.cm-cancel {
+    background: #f5ecd9;
+    color: #800020;
+}
+
+.cm-cancel:hover { background: #ebdcbc; }
+
+/* Message popup */
+
+.cm-message { text-align: center; }
+
+.cm-message p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #5a4a3a;
+}
+
+.cm-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+    line-height: 48px;
+    font-size: 26px;
+    font-weight: 700;
+    border-radius: 50%;
+    color: #f5ecd9;
+}
+
+.cm-icon.ok  { background: #800020; }
+.cm-icon.err { background: #b3261e; }

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="asset/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUREA | Sales Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<!-- AURA CHATBOT POP-UP -->
+<div id="auraPopup" class="aura-popup" role="status">
+    <button id="auraClose" class="aura-close" type="button" aria-label="Close">×</button>
+    <strong>Hi, I'm Aura</strong>
+    <span>Ask me about your sales, gold exchange bills and more.</span>
+</div>
+
+<style>
+    .aura-popup {
+        position: fixed;
+        right: 24px;
+        bottom: 96px;
+        z-index: 2000;
+        max-width: 240px;
+        padding: 14px 32px 14px 16px;
+        background: #fbf6ec;
+        color: #3a1a1f;
+        border: 1px solid #dccdb4;
+        border-left: 4px solid #6d1a2a;
+        border-radius: 10px;
+        box-shadow: 0 10px 24px rgba(78, 18, 32, 0.2);
+        font-size: 13px;
+        line-height: 1.5;
+        display: none;
+        cursor: pointer;
+    }
+    .aura-popup.show { display: block; }
+    .aura-popup strong { display: block; color: #6d1a2a; font-size: 14px; margin-bottom: 2px; }
+    .aura-close {
+        position: absolute;
+        top: 4px;
+        right: 8px;
+        background: none;
+        border: 0;
+        font-size: 18px;
+        color: #8a6f68;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    (function () {
+        const popup = document.getElementById("auraPopup");
+
+        setTimeout(function () { popup.classList.add("show"); }, 1500);
+        setTimeout(hidePopup, 10000);          // hides itself after 10 seconds
+
+        function hidePopup() {
+            popup.classList.remove("show");
+        }
+
+        document.getElementById("auraClose").addEventListener("click", function (e) {
+            e.stopPropagation();
+            hidePopup();
+        });
+
+        popup.addEventListener("click", function () {
+            hidePopup();
+            // To open your chat window here, add its open line, for example:
+            // document.getElementById("chatToggle").click();
+        });
+    })();
+</script>
+
+
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Sales Dashboard</h1>
+      <p class="sub" id="subtitle">Sales and gold rate overview</p>
+    </div>
+    <a class="back" href="index.html" onclick="if(history.length>1){history.back();return false;}">&larr; Back</a>
+  </header>
+
+  <section class="rate-band">
+    <div>
+      <div class="lbl">22K (916) gold rate today</div>
+      <div class="val"><span id="rateToday">–</span><small>per gram</small></div>
+      <div class="lbl" id="rateInfo" style="margin-top:6px"></div>
+    </div>
+    <span class="chg" id="rateChange">–</span>
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Bills this month</div><div class="num" id="kBills">–</div></div>
+      <div class="kpi"><div class="lbl">Sales this month</div><div class="num" id="kSales">–</div></div>
+      <div class="kpi"><div class="lbl">Old gold taken</div><div class="num" id="kOld">–</div></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card span-8">
+      <div class="card-head">
+        <div>
+          <h2>Sales</h2>
+          <div class="note" id="salesNote">Total value of saved bills</div>
+        </div>
+        <div style="text-align:right">
+          <div class="tabs" id="salesTabs">
+            <button data-r="day" class="on">Day</button>
+            <button data-r="week">Week</button>
+            <button data-r="month">Month</button>
+          </div>
+          <div class="total" id="salesTotal" style="margin-top:8px">–</div>
+        </div>
+      </div>
+      <div id="salesChart" class="chart"></div>
+    </div>
+
+    <div class="card span-4">
+      <div class="card-head">
+        <div><h2>Top customers</h2><div class="note">Who spent the most</div></div>
+        <select id="custMonth" class="month-select"></select>
+      </div>
+      <div id="custChart" class="chart"></div>
+    </div>
+
+    <div class="card span-6">
+      <div class="card-head"><div><h2>22K Gold Rates</h2><div class="note">Gold rate recorded (last 30 days)</div></div></div>
+      <div id="rateChart" class="chart"></div>
+    </div>
+
+    <div class="card span-6">
+      <div class="card-head">
+        <div><h2>Sales by category</h2><div class="note">breakdown of sales across different jewellery types</div></div>
+        <select id="catMonth" class="month-select"></select>
+      </div>
+      <div id="catChart" class="chart"></div>
+    </div>
+
+    <div class="card span-12" style="grid-column:span 12">
+      <div class="card-head">
+        <div><h2>Top models</h2><div class="note">Most estimated models</div></div>
+        <select id="modelMonth" class="month-select"></select>
+      </div>
+      <ul class="models" id="models"></ul>
+    </div>
+  </div>
+
+  <p class="state" id="state"></p>
+</div>
+
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+<script src="dashboard.js"></script>
+<script>
+fetch('chat-widget.html').then(r => r.text()).then(html => {
+  const box = document.createElement('div');
+  box.innerHTML = html;
+  document.body.appendChild(box);
+  box.querySelectorAll('script').forEach(old => {
+    const s = document.createElement('script');
+    s.textContent = old.textContent;
+    old.replaceWith(s);
+  });
+});
+</script>
+
+</body>
+</html>

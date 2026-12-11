@@ -1,0 +1,12 @@
+/* Shared Back button, used on every page except the home page */
+.back-btn{
+  position:fixed; top:18px; right:22px; z-index:1000;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 18px; border-radius:999px;
+  border:1px solid #eadfcb; background:#fffdf8; color:#651b35;
+  font:500 14px 'Segoe UI',sans-serif; text-decoration:none; cursor:pointer;
+  box-shadow:0 2px 8px rgba(101,27,53,.08);
+}
+.back-btn:hover{border-color:#d9a441}
+.back-btn:focus-visible{outline:2px solid #d9a441; outline-offset:2px}
+@media print{.back-btn{display:none}}

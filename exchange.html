@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <link rel="icon" type="image/png" href="asset/logo.png">
+    <link rel="stylesheet" href="/back-button.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Old Gold Exchange | AUREA</title>
+
+    <link rel="stylesheet" href="exchange.css">
+    <link rel="stylesheet" href="/customer-form.css">
+</head>
+
+<body>
+
+
+<div class="container">
+
+    <h1>Old Gold Exchange</h1>
+
+    <!-- FOUR GOLD RATE CARDS -->
+<div class="gold-rate-section">
+
+    <div class="gold-rate-card" data-purity="24">
+        <h3>24K</h3>
+        <p>99.9% Purity</p>
+        <div class="gold-price" id="rate24">Loading...</div>
+        <span>Per Gram</span>
+    </div>
+
+    <div class="gold-rate-card active-rate" data-purity="22">
+        <h3>22K</h3>
+        <p>916 Purity</p>
+        <div class="gold-price" id="rate22">Loading...</div>
+        <span>Per Gram</span>
+    </div>
+
+    <div class="gold-rate-card" data-purity="18">
+        <h3>18K</h3>
+        <p>750 Purity</p>
+        <div class="gold-price" id="rate18">Loading...</div>
+        <span>Per Gram</span>
+    </div>
+
+    <div class="gold-rate-card" data-purity="14">
+        <h3>14K</h3>
+        <p>585 Purity</p>
+        <div class="gold-price" id="rate14">Loading...</div>
+        <span>Per Gram</span>
+    </div>
+
+</div>
+<div class="rate-date" id="rateDate">
+    Fetching gold rates...
+</div>
+
+    <!-- PREVIOUS PAGE DETAILS -->
+
+    <div class="row">
+
+        <div class="field">
+            <label for="rate">Gold Rate (22K - 916)</label>
+            <input type="text" id="rate" readonly>
+        </div>
+
+        <div class="field">
+            <label for="newTotal">
+                New Estimate Total (from previous page)
+            </label>
+            <input type="text" id="newTotal" readonly>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- OLD GOLD DETAILS -->
+
+    <div class="row">
+
+        <div class="field">
+
+            <label for="oldWeight">Old Gold Weight (g)</label>
+
+            <input
+                type="number"
+                id="oldWeight"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                oninput="calculateExchange()">
+
+        </div>
+
+        <div class="field">
+
+            <label for="purity">Purity</label>
+
+            <select id="purity" onchange="calculateExchange()">
+
+                <option value="22">22K</option>
+                <option value="18">18K</option>
+                <option value="14">14K</option>
+                <option value="24">24K</option>
+
+            </select>
+
+        </div>
+
+        <div class="field">
+
+            <label for="lossPercent">Melting Loss (%)</label>
+
+            <input
+                type="number"
+                id="lossPercent"
+                min="0"
+                max="100"
+                step="0.01"
+                placeholder="0.00"
+                oninput="calculateExchange()">
+
+        </div>
+
+    </div>
+
+    <!-- RESULTS -->
+
+    <div class="row results-row">
+
+        <div class="field">
+
+            <label for="oldValue">Old Gold Value</label>
+
+            <input
+                type="text"
+                id="oldValue"
+                readonly
+                value="0.00">
+
+        </div>
+
+        <div class="field">
+
+            <label for="exchangeValue">
+                Exchange Value (after loss)
+            </label>
+
+            <input
+                type="text"
+                id="exchangeValue"
+                readonly
+                value="0.00">
+
+        </div>
+
+    </div>
+
+    <!-- BALANCE -->
+
+    <div class="balance-box">
+
+        <div class="label" id="balanceLabel">
+            Balance Payable
+        </div>
+
+        <div class="amount" id="balanceAmount">
+            ₹ 0.00
+        </div>
+
+    </div>
+
+    <div class="balance-note" id="balanceNote"></div>
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+       
+
+        <button type="button" onclick="saveEstimate()"> 
+            Save Estimate
+        </button>
+
+        <button type="button" onclick="resetExchange()">
+            Reset
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PDF ESTIMATE (hidden, used for the PDF download) -->
+
+<div id="print-estimate">
+
+    <div class="receipt-header">
+        <h1>AUREA</h1>
+        <h2>JEWELLERY ESTIMATE</h2>
+        <p>Gold Jewellery Price Estimation</p>
+    </div>
+
+    <hr>
+
+    <div class="receipt-info">
+        <p>Estimate No: <span id="print-estimate-no"></span></p>
+        <p>Date: <span id="print-date"></span></p>
+        <p>Customer Name: <span id="print-customer"></span></p>
+    </div>
+
+    <hr>
+
+    <h3>PRODUCT DETAILS</h3>
+
+    <table>
+        <tr><td>Product ID</td><td id="print-product-id"></td></tr>
+        <tr><td>Category</td><td id="print-category"></td></tr>
+        <tr><td>Model</td><td id="print-model"></td></tr>
+        <tr><td>Gold Rate</td><td id="print-rate"></td></tr>
+        <tr><td>Gold Weight</td><td id="print-weight"></td></tr>
+    </table>
+
+    <hr>
+
+    <h3>PRICE BREAKDOWN</h3>
+
+    <table>
+        <tr><td>Gold Price Amount</td><td id="print-gold"></td></tr>
+        <tr><td>Making Charge (%)</td><td id="print-making-percent"></td></tr>
+        <tr><td>Making Amount</td><td id="print-making"></td></tr>
+        <tr><td>Wastage (%)</td><td id="print-wastage-percent"></td></tr>
+        <tr><td>Wastage Amount</td><td id="print-wastage"></td></tr>
+        <tr><td>Tax (%)</td><td id="print-tax-percent"></td></tr>
+        <tr><td>Tax Amount</td><td id="print-tax"></td></tr>
+    </table>
+
+    <div class="print-total">
+        <strong>NEW ESTIMATE TOTAL</strong>
+        <strong id="print-total"></strong>
+    </div>
+
+    <h3>OLD GOLD EXCHANGE</h3>
+
+    <table>
+        <tr><td>Old Gold Weight</td><td id="print-old-weight"></td></tr>
+        <tr><td>Old Gold Purity</td><td id="print-old-purity"></td></tr>
+        <tr><td>Old Gold Rate</td><td id="print-old-rate"></td></tr>
+        <tr><td>Melting Loss (%)</td><td id="print-old-loss"></td></tr>
+        <tr><td>Old Gold Value</td><td id="print-old-value"></td></tr>
+        <tr><td>Exchange Value (after loss)</td><td id="print-exchange-value"></td></tr>
+    </table>
+
+    <div class="print-total">
+        <strong id="print-balance-label">BALANCE PAYABLE</strong>
+        <strong id="print-balance"></strong>
+    </div>
+
+    <div class="signature-section">
+        <div>Customer Signature</div>
+        <div>Authorised Signature</div>
+    </div>
+
+    <hr>
+
+    <div class="receipt-footer">
+        <p>Thank you for visiting Aurea.</p>
+        <p>This is a price estimate only, not a tax invoice.</p>
+        <p>Final price may vary according to the actual gold rate and product weight.</p>
+    </div>
+
+</div>
+
+<!-- CUSTOMER DETAILS FORM -->
+<div id="customerModal" class="cm-overlay" hidden>
+    <form id="customerForm" class="cm-box" novalidate>
+
+        <h3>Customer details</h3>
+        <p class="cm-sub">Provide information to get started.</p>
+
+        <label for="custName">Customer name</label>
+        <input type="text" id="custName"  autocomplete="off">
+
+        <label for="custPhone">WhatsApp number</label>
+        <input type="tel" id="custPhone"  autocomplete="off">
+
+        <div class="cm-error" id="custError" aria-live="polite"></div>
+
+        <div class="cm-actions">
+            <button type="button" class="cm-cancel" id="custCancel">Cancel</button>
+            <button type="submit" class="cm-save">Save estimate</button>
+        </div>
+
+    </form>
+</div>
+
+<!-- MESSAGE BOX -->
+<div id="messageModal" class="cm-overlay" hidden>
+    <div class="cm-box cm-msg" role="alertdialog" aria-labelledby="msgTitle" aria-describedby="msgText">
+        <div class="cm-icon" id="msgIcon"></div>
+        <h3 id="msgTitle"></h3>
+        <p class="cm-sub" id="msgText"></p>
+        <div class="cm-actions">
+            <button type="button" class="cm-save" id="msgOk">OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- PDF LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- Customer details form + message popup -->
+<script src="/customer-form.js"></script>
+
+<!-- script.js gives us generateEstimatePDF() -->
+<script src="script.js"></script>
+
+<script src="exchange.js"></script>
+<script src="/back-button.js"></script>
+</body>
+</html>

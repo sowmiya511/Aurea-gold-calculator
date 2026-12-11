@@ -1,0 +1,616 @@
+
+/* ===== GENERAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: 'Segoe UI',sans-serif;
+    background-color: #faf5f0;
+    background-image: url("asset/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+
+    background: rgba(255, 253, 249, 0.97);
+    padding: 22px 30px;
+
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    border: 1px solid #eadbd1;
+}
+
+/* ===== HEADING ===== */
+
+h1 {
+    text-align: center;
+    color: #641c35;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: #e8d5c9;
+    margin: 13px 0;
+}
+
+/* ===== TOP SECTION ===== */
+
+.top-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 60px;
+    gap: 15px 20px;
+    align-items: center;
+}
+
+/* Gold Rate - First Row */
+
+.top-section > .field-row:first-child {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: 140px minmax(180px, 1fr) 155px minmax(160px, 1fr);
+    gap: 12px;
+    align-items: center;
+}
+
+.top-section > .field-row:first-child label {
+    white-space: nowrap;
+}
+
+#rate {
+    width: 100%;
+    min-width: 0;
+}
+
+#gold-rate-status,
+#gold-rate-date {
+    font-size: 12px;
+    line-height: 1.5;
+    min-width: 0;
+}
+
+/* Category - Second Row */
+
+.top-section > .field-row:nth-child(2) {
+    grid-column: 1;
+}
+
+/* Model - Second Row */
+
+.top-section > .field-row:nth-child(3) {
+    grid-column: 2;
+}
+
+/* ===== FIELD ROW ===== */
+
+.field-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.field-row label {
+    flex: 0 0 40%;
+    color: #64243a;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ===== INPUT FIELDS ===== */
+
+input,
+select {
+    width: 60%;
+    min-width: 0;
+    padding: 9px 11px;
+
+    border: 1px solid #e5d5cc;
+    border-radius: 7px;
+
+    background: #fffaf6;
+    color: #4b1828;
+
+    font-size: 13px;
+    outline: none;
+    text-align: right;
+}
+
+input:focus,
+select:focus {
+    border-color: #792d48;
+    box-shadow: 0 0 5px rgba(121,45,72,0.12);
+}
+
+input::placeholder {
+    color: #b8a49b;
+    text-align: right;
+}
+
+/* ===== READONLY FIELDS ===== */
+
+input[readonly] {
+    background: #f5ede7;
+    color: #641c35;
+    font-weight: 600;
+    cursor: default;
+}
+
+/* ===== DROPDOWNS ===== */
+
+select {
+    cursor: pointer;
+    text-align: center;
+    text-align-last: center;
+}
+
+select option {
+    background: #fffaf5;
+    color: #4a1020;
+    text-align: center;
+}
+
+#category,
+#model {
+    text-align: center;
+    text-align-last: center;
+}
+
+/* ===== AI MICROPHONE BUTTON ===== */
+
+.voice-section {
+    grid-column: 3;
+    grid-row: 2;
+
+    position: static;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+#voiceBtn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: linear-gradient(145deg, #781b35, #4e1025);
+    color: #fff0d5;
+
+    border: 2px solid #4e1025;
+
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(80, 20, 35, 0.2);
+    transition: 0.3s ease;
+}
+
+#voiceBtn svg {
+    width: 23px;
+    height: 23px;
+}
+
+#voiceBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 16px #4e1025;
+}
+
+#voiceStatus {
+    display: block;
+    width: 100px;
+    text-align: center;
+    font-size: 10px;
+    color: #641b35;
+}
+
+/* ===== CALCULATION GRID ===== */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 30px;
+}
+
+.details-grid .field-row label {
+    flex: 0 0 40%;
+}
+
+.details-grid .field-row input {
+    flex: 1;
+    width: 0;
+}
+
+/* ===== TOTAL ESTIMATE ===== */
+
+.estimate {
+    background: #641c35;
+    padding: 16px 22px;
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+.estimate h2 {
+    color: white;
+    font-size: 19px;
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+#total {
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: right;
+    padding: 3px 0;
+}
+
+/* ===== BUTTONS ===== */
+
+.button-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+button {
+    padding: 12px 8px;
+    background: #641c35;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #842b49;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 750px) {
+
+    body {
+        padding: 8px;
+        align-items: flex-start;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .top-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .top-section > .field-row:first-child {
+        grid-column: 1;
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .top-section > .field-row:nth-child(2),
+    .top-section > .field-row:nth-child(3) {
+        grid-column: 1;
+    }
+
+    .voice-section {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: center;
+    }
+
+    .top-section .field-row:first-child label {
+        white-space: normal;
+    }
+
+    .field-row label {
+        flex: 0 0 40%;
+        white-space: normal;
+    }
+
+    input,
+    select {
+        flex: 1;
+        width: 0;
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .button-section {
+        gap: 6px;
+    }
+
+    button {
+        font-size: 11px;
+        padding: 10px 4px;
+    }
+}
+
+/* ===== PRINT ESTIMATE ===== */
+
+/* =====================================
+   PROFESSIONAL PDF ESTIMATE
+===================================== */
+
+#print-estimate {
+    display: block;
+    width: 700px;
+    max-width: 700px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 25px;
+    overflow: visible;
+    background: white;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.receipt-header h1 {
+    font-size: 30px;
+    color: #641c35;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.receipt-header h2 {
+    font-size: 18px;
+    color: #333;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.receipt-header p {
+    font-size: 12px;
+    color: #777;
+}
+
+/* DIVIDERS */
+
+#print-estimate hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 18px 0;
+}
+
+/* CUSTOMER DETAILS */
+
+.receipt-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 13px;
+}
+
+/* SECTION HEADINGS */
+
+#print-estimate h3 {
+    font-size: 15px;
+    color: #641c35;
+    margin: 18px 0 10px;
+    letter-spacing: 1px;
+}
+
+/* TABLE */
+
+#print-estimate table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 13px;
+}
+
+#print-estimate td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    overflow-wrap: break-word;
+}
+
+#print-estimate td:first-child {
+    text-align: left;
+    width: 60%;
+}
+
+#print-estimate td:last-child {
+    text-align: right;
+    font-weight: 600;
+    width: 40%;
+}
+
+/* TOTAL AMOUNT */
+
+.print-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #641c35 !important;
+    color: white !important;
+    padding: 18px;
+    margin-top: 22px;
+    border-radius: 5px;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.print-total strong:first-child {
+    text-align: left;
+    font-size: 15px;
+}
+
+.print-total strong:last-child {
+    text-align: right;
+    font-size: 21px;
+}
+
+/* SIGNATURE */
+
+.signature-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 75px;
+    font-size: 12px;
+}
+
+.signature-section div {
+    width: 35%;
+    border-top: 1px solid #555;
+    padding-top: 8px;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   PRINT SETTINGS
+===================================== */
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+/* Normal Dashboard - Hide Estimate */
+#print-estimate {
+    display: none !important;
+}
+
+/* PDF / Print Settings */
+@media print {
+
+    body {
+        display: block !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+    }
+
+    .container {
+        display: none !important;
+    }
+
+    #print-estimate {
+        display: block !important;
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 25px;
+        background: white;
+        color: #333;
+    }
+}
+
+/* Prevent PDF table rows from splitting */
+#print-estimate table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#print-estimate tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+#print-estimate .no-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+
+
+
+.customer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 20px;
+}
+
+.customer-section label {
+    font-weight: 600;
+}
+
+.customer-section input {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+.action-buttons button {
+    width: 100%;
+}

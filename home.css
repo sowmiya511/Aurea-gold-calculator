@@ -1,0 +1,212 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI',sans-serif;
+    font-weight: 600;
+    background: #f5eadb;
+    min-height: 100vh;
+    color: #542033;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    padding: 22px 15px;
+    background: #f5eadb;
+    border-bottom: 1px solid #dfc5a7;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    color: #641f35;
+}
+
+.header p {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 6px;
+    color: #805b52;
+    font-weight: 600;
+}
+
+/* MAIN LAYOUT */
+
+.main-container {
+    max-width: 1250px;
+    min-height: 72vh;
+    margin: auto;
+    padding: 40px 45px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+/* LEFT SECTION */
+
+.left-section {
+    padding: 15px;
+}
+
+.small-heading {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #805b52;
+    margin-bottom: 18px;
+}
+
+.left-section h2 {
+    font-family:Georgia, serif;
+    font-size: 48px;
+    color: #641f35;
+    margin-bottom: 15px;
+}
+
+.description {
+    font-family: 'Segoe UI',sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #805b52;
+    margin-bottom: 35px;
+}
+
+/* OPTION CARDS */
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.option-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 12px 22px;
+    border-radius: 12px;
+
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+/* CALCULATE CARD */
+
+.calculate-card {
+    background: #641f35;
+    color: #fff5e8;
+    border: 1px solid #641f35;
+}
+
+.calculate-card:hover {
+    background: #7a2943;
+    transform: translateY(-3px);
+}
+
+/* HISTORY CARD */
+
+.history-card {
+    background: #fffaf3;
+    color: #641f35;
+    border: 1px solid #d8bda1;
+}
+
+.history-card:hover {
+    background: #efe0ce;
+    transform: translateY(-3px);
+}
+
+/* ICON */
+
+.option-icon {
+    font-size: 28px;
+    min-width: 45px;
+    text-align: center;
+}
+
+/* TEXT */
+
+.option-text {
+    flex: 1;
+}
+
+.option-text h3 {
+    font-family:  'Inter', system-ui, sans-serif;
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.option-text p {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+/* ARROW */
+
+.arrow {
+    font-size: 28px;
+}
+
+/* RIGHT IMAGE */
+
+.right-section {
+    width: 100%;
+    height: 470px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(75, 35, 25, 0.15);
+}
+
+.right-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* FOOTER */
+
+footer {
+    background: #641f35;
+    color: #f5dfbd;
+    text-align: center;
+    padding: 17px;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+
+    .main-container {
+        grid-template-columns: 1fr;
+        padding: 25px 20px;
+        gap: 30px;
+    }
+
+    .left-section h2 {
+        font-size: 36px;
+    }
+
+    .right-section {
+        height: 350px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+}
+

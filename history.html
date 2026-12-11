@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <link rel="icon" type="image/png" href="asset/logo.png">
+    <link rel="stylesheet" href="/back-button.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AUREA| Estimate History</title>
+
+    <link rel="stylesheet" href="history.css">
+</head>
+
+<body>
+
+
+    <h1>Estimate History</h1>
+
+    <p>Manage and review your saved estimates</p>
+
+    <div class="history-toolbar">
+
+    <div class="toolbar-left">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search by customer name..."
+        >
+
+        <div class="filter-chips" id="typeFilter">
+
+            <button type="button" class="active" data-type="all">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg>
+                All
+            </button>
+
+            <button type="button" data-type="Regular">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2"/><path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5"/></svg>
+                Regular
+            </button>
+
+            <button type="button" data-type="Exchange">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4 -4"/><path d="M17 14h-14l4 4"/></svg>
+                Exchange
+            </button>
+
+        </div>
+
+    </div>
+
+    <button id="compareBtn" onclick="compareEstimates()">
+        Compare Selected
+    </button>
+
+</div>
+    <p id="resultCount" class="result-count"></p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Estimate ID</th>
+                    <th>Customer Name</th>
+                    <th>Product</th>
+                    <th>Gold Weight</th>
+                    <th>Total Amount</th>
+                    <th>Type</th>
+                    <th>Balance Payable</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                    
+                </tr>
+            </thead>
+
+            <tbody id="historyTable">
+            </tbody>
+        </table>
+
+    </div>
+
+       
+
+
+    <!-- PDF RECEIPT TEMPLATE -->
+
+    <div id="print-estimate">
+
+        <div class="receipt-header">
+
+            <h1>AUREA</h1>
+            <h2>JEWELLERY ESTIMATE</h2>
+            <p>Gold Jewellery Price Estimation</p>
+
+        </div>
+
+        <hr>
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <div class="receipt-info">
+
+            <p>
+                Estimate No:
+                <span id="print-estimate-no"></span>
+            </p>
+
+            <p>
+                Date:
+                <span id="print-date"></span>
+            </p>
+
+            <p>
+                Customer Name:
+                <span id="print-customer"></span>
+            </p>
+
+        </div>
+
+        <hr>
+
+        <!-- PRODUCT DETAILS -->
+
+        <h3>PRODUCT DETAILS</h3>
+
+        <table>
+
+            <tr>
+                <td>Product ID</td>
+                <td id="print-product-id"></td>
+            </tr>
+
+            <tr>
+                <td>Category</td>
+                <td id="print-category"></td>
+            </tr>
+
+            <tr>
+                <td>Model</td>
+                <td id="print-model"></td>
+            </tr>
+
+            <tr>
+                <td>Gold Rate</td>
+                <td id="print-rate"></td>
+            </tr>
+
+            <tr>
+                <td>Gold Weight</td>
+                <td id="print-weight"></td>
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <!-- PRICE BREAKDOWN -->
+
+        <h3>PRICE BREAKDOWN</h3>
+
+        <table>
+
+            <tr>
+                <td>Gold Price Amount</td>
+                <td id="print-gold"></td>
+            </tr>
+
+            <tr>
+                <td>Making Charge (%)</td>
+                <td id="print-making-percent"></td>
+            </tr>
+
+            <tr>
+                <td>Making Amount</td>
+                <td id="print-making"></td>
+            </tr>
+
+            <tr>
+                <td>Wastage (%)</td>
+                <td id="print-wastage-percent"></td>
+            </tr>
+
+            <tr>
+                <td>Wastage Amount</td>
+                <td id="print-wastage"></td>
+            </tr>
+
+            <tr>
+                <td>Tax (%)</td>
+                <td id="print-tax-percent"></td>
+            </tr>
+
+            <tr>
+                <td>Tax Amount</td>
+                <td id="print-tax"></td>
+            </tr>
+
+        </table>
+
+        <!-- TOTAL -->
+
+        <div class="print-total">
+
+            <strong id="print-total-label">TOTAL PAYABLE ESTIMATE</strong>
+            <strong id="print-total"></strong>
+
+        </div>
+
+        <!-- OLD GOLD EXCHANGE (shown only for exchange estimates) -->
+
+        <div id="print-exchange-section" style="display: none;">
+
+            <h3>OLD GOLD EXCHANGE</h3>
+
+            <table>
+
+                <tr>
+                    <td>Old Gold Weight</td>
+                    <td id="print-old-weight"></td>
+                </tr>
+
+                <tr>
+                    <td>Old Gold Purity</td>
+                    <td id="print-old-purity"></td>
+                </tr>
+
+                <tr>
+                    <td>Old Gold Rate</td>
+                    <td id="print-old-rate"></td>
+                </tr>
+
+                <tr>
+                    <td>Melting Loss (%)</td>
+                    <td id="print-old-loss"></td>
+                </tr>
+
+                <tr>
+                    <td>Old Gold Value</td>
+                    <td id="print-old-value"></td>
+                </tr>
+
+                <tr>
+                    <td>Exchange Value (after loss)</td>
+                    <td id="print-exchange-value"></td>
+                </tr>
+
+            </table>
+
+            <div class="print-total">
+
+                <strong id="print-balance-label">BALANCE PAYABLE</strong>
+                <strong id="print-balance"></strong>
+
+            </div>
+
+        </div>
+
+        <!-- SIGNATURE -->
+
+        <div class="signature-section">
+
+            <div>Customer Signature</div>
+            <div>Authorised Signature</div>
+
+        </div>
+
+        <hr>
+
+        <!-- FOOTER -->
+
+        <div class="receipt-footer">
+
+            <p>Thank you for visiting Aurea.</p>
+
+            <p>
+                This is a price estimate only, not a tax invoice.
+            </p>
+
+            <p>
+                Final price may vary according to the actual
+                gold rate and product weight.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PDF LIBRARY -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="script.js"></script>
+    <script src="history.js"></script>
+    <link rel="stylesheet" href="history-compare.css">
+    <script src="history-compare.js"></script>
+<script src="/back-button.js"></script>
+</body>
+
+</html>

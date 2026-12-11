@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <link rel="icon" type="image/png" href="asset/logo.png">
+    <link rel="stylesheet" href="/back-button.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AUREA| Gold Rate Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/customer-form.css">
+</head>
+
+<body>
+   
+
+<div class="container">
+
+    <h1>Gold Rate Calculator</h1>
+    <hr>
+
+    <!-- BASIC DETAILS -->
+
+    <div class="top-section">
+
+        <!-- GOLD RATE -->
+
+        <div class="field-row">
+            <label for="rate">Gold Rate (22K - 916):</label>
+
+            <input
+                type="number"
+                id="rate"
+                placeholder="Fetching today's gold rate..."
+                step="0.01"
+                autocomplete="off"
+                oninput="calculate()"
+            >
+
+            <div class="rate-info">
+
+                <small id="gold-rate-status" class="gold-rate-status"
+                       aria-live="polite">
+                    Connecting to gold rate API...
+                </small>
+
+                <small id="gold-rate-date" class="gold-rate-date"></small>
+
+            </div>
+        </div>
+
+        <!-- CATEGORY -->
+
+        <div class="field-row">
+            <label>Category:</label>
+
+            <select id="category" onchange="loadModels()">
+                <option value="">Select Category</option>
+            </select>
+        </div>
+
+        <!-- MODEL -->
+
+        <div class="field-row">
+            <label>Model:</label>
+
+            <select id="model" onchange="selectProduct()">
+                <option value="">Select Model</option>
+            </select>
+        </div>
+
+        <!-- AI VOICE BUTTON -->
+
+        <div class="voice-section">
+
+            <button
+                type="button"
+                id="voiceBtn"
+                onclick="startVoiceInput()"
+                aria-label="AI Talk"
+                title="AI Voice Input"
+            >
+
+                <svg viewBox="0 0 24 24"
+                     width="30"
+                     height="30"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="9" y="2" width="6" height="13" rx="3"/>
+                    <path d="M5 11a7 7 0 0 0 14 0"/>
+                    <path d="M12 18v4M9 22h6"/>
+
+                </svg>
+
+            </button>
+
+            <small id="voiceStatus"></small>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- PRODUCT AND CALCULATION DETAILS -->
+
+    <div class="details-grid">
+
+        <div class="field-row">
+            <label>Gold Weight:</label>
+            <input type="number" id="weight" readonly>
+        </div>
+
+        <div class="field-row">
+            <label>Gold Price Amount:</label>
+            <input type="text" id="goldAmount" readonly>
+        </div>
+
+        <div class="field-row">
+            <label>Making Charge (%):</label>
+            <input type="number" id="making" readonly>
+        </div>
+
+        <div class="field-row">
+            <label>Making Amount:</label>
+            <input type="text" id="makingAmount" readonly>
+        </div>
+
+        <div class="field-row">
+            <label>Wastage (%):</label>
+            <input type="number" id="wastage" readonly>
+        </div>
+
+        <div class="field-row">
+            <label>Wastage Amount:</label>
+            <input type="text" id="wastageAmount" readonly>
+        </div>
+
+        <div class="field-row">
+            <label>Tax (%):</label>
+            <input type="number" id="tax" readonly>
+        </div>
+
+        <div class="field-row">
+            <label>Tax Amount:</label>
+            <input type="text" id="taxAmount" readonly>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- TOTAL ESTIMATE -->
+
+    <div class="estimate">
+
+        <h2>Total Payable Estimate</h2>
+        <input type="text" id="total" readonly>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="action-buttons">
+
+        <button type="button" onclick="printEstimate()">
+            Print Estimate
+        </button>
+
+        <button type="button" onclick="saveBill()">
+            Save Estimate
+        </button>
+
+        <button type="button" onclick="resetForm()">
+            Reset
+        </button>
+
+        <button type="button" onclick="goToExchange()">
+             Old Gold Exchange
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- PROFESSIONAL PRINT ESTIMATE -->
+
+<div id="print-estimate">
+
+    <div class="receipt-header">
+
+        <h1>AUREA</h1>
+        <h2>JEWELLERY ESTIMATE</h2>
+        <p>Gold Jewellery Price Estimation</p>
+
+    </div>
+
+    <hr>
+
+    <!-- CUSTOMER INFORMATION -->
+
+    <div class="receipt-info">
+
+        <p>
+            Estimate No:
+            <span id="print-estimate-no"></span>
+        </p>
+
+        <p>
+            Date:
+            <span id="print-date"></span>
+        </p>
+
+        <p>
+            Customer Name:
+            <span id="print-customer"></span>
+        </p>
+
+    </div>
+
+    <hr>
+
+    <!-- PRODUCT DETAILS -->
+
+    <h3>PRODUCT DETAILS</h3>
+
+    <table>
+
+        <tr>
+            <td>Product ID</td>
+            <td id="print-product-id"></td>
+        </tr>
+
+        <tr>
+            <td>Category</td>
+            <td id="print-category"></td>
+        </tr>
+
+        <tr>
+            <td>Model</td>
+            <td id="print-model"></td>
+        </tr>
+
+        <tr>
+            <td>Gold Rate</td>
+            <td id="print-rate"></td>
+        </tr>
+
+        <tr>
+            <td>Gold Weight</td>
+            <td id="print-weight"></td>
+        </tr>
+
+    </table>
+
+    <hr>
+
+    <!-- PRICE BREAKDOWN -->
+
+    <h3>PRICE BREAKDOWN</h3>
+
+    <table>
+
+        <tr>
+            <td>Gold Price Amount</td>
+            <td id="print-gold"></td>
+        </tr>
+
+        <tr>
+            <td>Making Charge (%)</td>
+            <td id="print-making-percent"></td>
+        </tr>
+
+        <tr>
+            <td>Making Amount</td>
+            <td id="print-making"></td>
+        </tr>
+
+        <tr>
+            <td>Wastage (%)</td>
+            <td id="print-wastage-percent"></td>
+        </tr>
+
+        <tr>
+            <td>Wastage Amount</td>
+            <td id="print-wastage"></td>
+        </tr>
+
+        <tr>
+            <td>Tax (%)</td>
+            <td id="print-tax-percent"></td>
+        </tr>
+
+        <tr>
+            <td>Tax Amount</td>
+            <td id="print-tax"></td>
+        </tr>
+
+    </table>
+
+    <!-- TOTAL -->
+
+    <div class="print-total">
+
+        <strong>TOTAL PAYABLE ESTIMATE</strong>
+        <strong id="print-total"></strong>
+
+    </div>
+
+    <!-- SIGNATURE -->
+
+    <div class="signature-section">
+
+        <div>Customer Signature</div>
+        <div>Authorised Signature</div>
+
+    </div>
+
+    <hr>
+
+    <!-- FOOTER -->
+
+    <div class="receipt-footer">
+
+        <p>Thank you for visiting Aurea.</p>
+
+        <p>
+            This is a price estimate only, not a tax invoice.
+        </p>
+
+        <p>
+            Final price may vary according to the actual
+            gold rate and product weight.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- CUSTOMER DETAILS FORM -->
+<div id="customerModal" class="cm-overlay" hidden>
+    <form id="customerForm" class="cm-box" novalidate>
+
+        <h3>Customer details</h3>
+        <p class="cm-sub">Provide information to get started.</p>
+
+        <label for="custName">Customer name</label>
+        <input type="text" id="custName"  autocomplete="off">
+
+        <label for="custPhone">WhatsApp number</label>
+        <input type="tel" id="custPhone"  autocomplete="off">
+
+        <div class="cm-error" id="custError" aria-live="polite"></div>
+
+        <div class="cm-actions">
+            <button type="button" class="cm-cancel" id="custCancel">Cancel</button>
+            <button type="submit" class="cm-save">Save estimate</button>
+        </div>
+
+    </form>
+</div>
+
+<!-- MESSAGE BOX -->
+<div id="messageModal" class="cm-overlay" hidden>
+    <div class="cm-box cm-msg" role="alertdialog" aria-labelledby="msgTitle" aria-describedby="msgText">
+        <div class="cm-icon" id="msgIcon"></div>
+        <h3 id="msgTitle"></h3>
+        <p class="cm-sub" id="msgText"></p>
+        <div class="cm-actions">
+            <button type="button" class="cm-save" id="msgOk">OK</button>
+        </div>
+    </div>
+</div>
+<!-- JAVASCRIPT -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="/customer-form.js"></script>
+<script src="script.js"></script>
+<script src="/back-button.js"></script>
+</body>
+
+</html>
